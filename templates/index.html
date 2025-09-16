@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Encryption</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .box { border: 1px solid #ccc; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+    textarea { width: 100%; height: 150px; }
+    img { max-width: 400px; margin-top: 10px; display: block; }
+    button { margin-top: 10px; padding: 10px 20px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>🔐 Image Encryption & Decryption</h1>
+
+  <!-- Encrypt -->
+  <div class="box">
+    <h2>Encrypt an Image</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" accept="image/*" required>
+      <button type="submit">Encrypt</button>
+    </form>
+    {% if encrypted_text %}
+      <h3>Encrypted Text:</h3>
+      <textarea readonly>{{ encrypted_text }}</textarea>
+    {% endif %}
+  </div>
+
+  <!-- Decrypt -->
+  <div class="box">
+    <h2>Decrypt Encrypted Text</h2>
+    <form method="POST">
+      <textarea name="encrypted_text" placeholder="Paste encrypted text here"></textarea>
+      <button type="submit">Decrypt</button>
+    </form>
+    {% if decrypted_image %}
+      <h3>Decrypted Image:</h3>
+      <img src="{{ url_for('static', filename='decrypted.png') }}" alt="Decrypted">
+      <a href="{{ url_for('download', filename='decrypted.png') }}">Download Image</a>
+    {% endif %}
+  </div>
+</body>
+</html>
